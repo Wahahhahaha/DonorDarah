@@ -1,225 +1,223 @@
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
-
-.navbar-soft {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(233, 215, 199, 0.4);
-  box-shadow: 0 2px 12px rgba(220, 200, 180, 0.12);
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.navbar-brand {
-  font-weight: 600;
-  color: #7a5e4b !important;
-  font-size: 18px;
-  letter-spacing: -0.2px;
-}
-
-.navbar-hamburger {
-  font-size: 24px;
-  color: #7a5e4b;
-  line-height: 1;
-}
-
-.nav-link {
-  color: #7a5e4b !important;
-  font-weight: 500;
-  font-size: 15px;
-  transition: color 0.2s;
-}
-
-.nav-link:hover {
-  color: #d9bfa5 !important;
-}
-
-/* Dropdown */
-.dropdown-menu {
-  border: none;
-  border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(220, 200, 180, 0.2);
-  padding: 8px 0;
-  font-size: 14px;
-}
-
-.dropdown-item {
-  color: #7a5e4b;
-  padding: 10px 16px;
-  transition: background 0.2s;
-}
-
-.dropdown-item:hover {
-  background: #fdf8f4;
-}
-
-.dropdown-item.text-danger:hover {
-  background: #fff0ed;
-}
-
-.dropdown-divider {
-  margin: 6px 0;
-  border-color: #e9d7c7;
-}
-
-/* Offcanvas */
-.offcanvas-soft {
-  background: #fdf9f5;
-  width: 280px;
-}
-
-.offcanvas-header {
-  padding: 20px 24px;
-  border-bottom: 1px solid #e9d7c7;
-}
-
-.offcanvas-title {
-  color: #7a5e4b;
-  font-size: 20px;
-}
-
-.btn-close-soft {
-  width: 24px;
-  height: 24px;
-  background: none;
-  opacity: 1;
-  filter: invert(50%) sepia(20%) saturate(200%) hue-rotate(340deg);
-  transition: filter 0.2s;
-}
-
-.btn-close-soft:hover {
-  filter: invert(30%) sepia(30%) saturate(300%) hue-rotate(340deg);
-}
-
-/* Offcanvas List */
-.list-group-item-action {
-  color: #7a5e4b;
-  font-weight: 500;
-  border: none;
-  border-radius: 12px;
-  margin-bottom: 8px;
-  transition: all 0.2s ease;
-}
-
-.list-group-item-action:hover {
-  background: #f8f4f0;
-  transform: translateX(4px);
-}
-
-.list-group-item-action i {
-  color: #d9bfa5;
-  font-size: 16px;
-}
-
-/* Responsif */
-@media (max-width: 992px) {
-  .navbar-brand {
-    font-size: 17px;
-  }
-}
-</style>
-
-<nav class="navbar navbar-expand-lg navbar-soft fixed-top">
-  <div class="container-fluid px-3">
-    <?php if (session('levelid')==1 || session('levelid')==2) { ?>
-      <a href="#" class="navbar-brand me-2" data-bs-toggle="offcanvas" data-bs-target="#demo" role="button">
-        <span class="navbar-hamburger">☰</span>
-      </a>
-    <?php } ?>
-   <a href="/home" class="navbar-brand">
-  <img src="/logo.png" 
-     height="40" 
-     alt="Chick Chi"
-     class="me-2"
-     onerror="this.onerror=null; this.src='logo-default.png';">
-  Chick Chi
-</a>
-    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-      <span class="navbar-toggler-icon"></span>
-      
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarCollapse">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
-      <ul class="navbar-nav d-flex align-items-center">
-        <?php if (session('userid')<1) { ?>
-          <li class="nav-item me-3">
-            <a class="nav-link" href="/login">Login</a>
-          </li>
-        <?php } ?>
-
-        <?php if (session('levelid')==2) { ?>
-          <li class="nav-item me-3">
-            <a href="/cart" class="nav-link p-0">
-              <img src="cart.png" height="35" class="align-middle" alt="Cart">
-            </a>
-          </li>
-        <?php } ?>
-
-        <?php if (session('userid')>0) { ?>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle fw-medium" href="#" role="button" data-bs-toggle="dropdown">
-              <i class="bi bi-person-circle me-1"></i>
-              Hi, <?= session('username'); ?>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end shadow">
-              <li><a class="dropdown-item" href="/profile"><i class="bi bi-person"></i> Profile</a></li>
-<!--               <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li> -->
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger" href="/logout"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
-            </ul>
-          </li>
-        <?php } ?>
-      </ul>
+   <div id="app">
+        <div id="sidebar">
+            <div class="sidebar-wrapper active">
+    <div class="sidebar-header position-relative">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="logo">
+                <a href="/home"><img src="/logo.png"></a>
+            </div>
+            <div class="theme-toggle d-flex gap-2  align-items-center mt-2">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"
+                    role="img" class="iconify iconify--system-uicons" width="20" height="20"
+                    preserveAspectRatio="xMidYMid meet" viewBox="0 0 21 21">
+                    <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M10.5 14.5c2.219 0 4-1.763 4-3.982a4.003 4.003 0 0 0-4-4.018c-2.219 0-4 1.781-4 4c0 2.219 1.781 4 4 4zM4.136 4.136L5.55 5.55m9.9 9.9l1.414 1.414M1.5 10.5h2m14 0h2M4.135 16.863L5.55 15.45m9.899-9.9l1.414-1.415M10.5 19.5v-2m0-14v-2"
+                            opacity=".3"></path>
+                        <g transform="translate(-210 -1)">
+                            <path d="M220.5 2.5v2m6.5.5l-1.5 1.5"></path>
+                            <circle cx="220.5" cy="11.5" r="4"></circle>
+                            <path d="m214 5l1.5 1.5m5 14v-2m6.5-.5l-1.5-1.5M214 18l1.5-1.5m-4-5h2m14 0h2"></path>
+                        </g>
+                    </g>
+                </svg>
+                <div class="form-check form-switch fs-6">
+                    <input class="form-check-input  me-0" type="checkbox" id="toggle-dark" style="cursor: pointer">
+                    <label class="form-check-label"></label>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"
+                    role="img" class="iconify iconify--mdi" width="20" height="20" preserveAspectRatio="xMidYMid meet"
+                    viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3l3.19.09m3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95l2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31Z">
+                    </path>
+                </svg>
+            </div>
+        </div>
     </div>
-  </div>
-</nav>
+    <div class="sidebar-menu">
+        <ul class="menu">
+            <li class="sidebar-title">Menu</li>
+            
+            <li
+                class="sidebar-item ">
+                <a href="/home" class='sidebar-link'>
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+            </li>
+            
+            <li
+                class="sidebar-item ">
+                <a href="/events" class='sidebar-link'>
+                    <i class="bi bi-stack"></i>
+                    <span>Events</span>
+                </a>
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-collection-fill"></i>
+                    <span>Donater</span>
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-avatar.html" class="submenu-link">Avatar</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-comment.html" class="submenu-link">Comment</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="extra-component-divider.html" class="submenu-link">Divider</a>
+                        
+                    </li>
+                    
+                </ul>
+                
 
-<!-- Offcanvas -->
-<div class="offcanvas offcanvas-start offcanvas-soft" tabindex="-1" id="demo">
-  <div class="offcanvas-header">
-    <h5 class="offcanvas-title fw-bold">Menu</h5>
-  </div>
-  <div class="offcanvas-body">
-    <div class="list-group list-group-flush">
-      <?php if (session('roleid')==1 || session('levelid')==2) { ?>
-        <a href="/menu" class="list-group-item list-group-item-action py-3">
-          <i class="bi bi-list me-2"></i> Menu
-        </a>
-        <a href="/promotions" class="list-group-item list-group-item-action py-3">
-          <i class="bi bi-megaphone me-2"></i> Promotion
-        </a>
-      <?php } ?>
+            </li>
+        
+            
+            <li
+                class="sidebar-item  ">
+                <a href="form-layout.html" class='sidebar-link'>
+                    <i class="bi bi-file-earmark-medical-fill"></i>
+                    <span>Receiver</span>
+                </a>
+                
 
-      <?php if (session('roleid')==2) { ?>
-        <a href="/courier/orders" class="list-group-item list-group-item-action py-3">
-          <i class="bi bi-signpost me-2"></i> Order
-        </a>
-      <?php } ?>
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-journal-check"></i>
+                    <span>History</span>
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-validation-parsley.html" class="submenu-link">Parsley</a>
+                        
+                    </li>
+                    
+                </ul>
+                
 
-      <?php if (session('roleid')==1) { ?>
-        <a href="/userdata" class="list-group-item list-group-item-action py-3">
-          <i class="bi bi-people me-2"></i> User Data
-        </a>
-      <?php } ?>
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-pen-fill"></i>
+                    <span>User data</span>
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-quill.html" class="submenu-link">Quill</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-ckeditor.html" class="submenu-link">CKEditor</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-summernote.html" class="submenu-link">Summernote</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="form-editor-tinymce.html" class="submenu-link">TinyMCE</a>
+                        
+                    </li>
+                    
+                </ul>
 
-      <?php if (session('levelid')==2) { ?>
-      <a href="/historytransaction" class="list-group-item list-group-item-action py-3">
-        <i class="bi bi-clock-history me-2"></i> History
-      </a>
-      <?php } ?>
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="table.html" class='sidebar-link'>
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Activity Logs</span>
+                </a>
+                
 
-      <?php if (session('roleid')==4) { ?>
-        <a href="/report" class="list-group-item list-group-item-action py-3">
-          <i class="bi bi-file-earmark-bar-graph me-2"></i> Monthly Report
-        </a>
-        <a href="/daily" class="list-group-item list-group-item-action py-3">
-          <i class="bi bi-file-earmark-bar-graph me-2"></i> Daily Report
-        </a>
-      <?php } ?>
+            </li>
+            
+            <li
+                class="sidebar-item ">
+                <a href="/messages" class='sidebar-link'>
+                    <i class="bi bi-file-earmark-spreadsheet-fill"></i>
+                    <span>Messages</span>
+                </a>
+
+            </li>
+            
+            <li
+                class="sidebar-item  has-sub">
+                <a href="#" class='sidebar-link'>
+                    <i class="bi bi-person-circle"></i>
+                    <span>Account</span>
+                </a>
+                
+                <ul class="submenu ">
+                    
+                    <li class="submenu-item  ">
+                        <a href="/profile" class="submenu-link">Profile</a>
+                        
+                    </li>
+                    
+                    <li class="submenu-item  ">
+                        <a href="/logout" class="submenu-link">Logout</a>
+                        
+                    </li>
+                    
+                </ul>
+                
+
+            </li>
+        
+            
+            <li class="sidebar-title">Raise Support</li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="/login" class='sidebar-link'>
+                    <i class="bi bi-life-preserver"></i>
+                    <span>Login</span>
+                </a>
+                
+
+            </li>
+            
+            <li
+                class="sidebar-item  ">
+                <a href="/logout" class='sidebar-link'>
+                    <i class="bi bi-cash"></i>
+                    <span>Logout</span>
+                </a>
+                
+
+            </li>
+          
+
+
+        </ul>
     </div>
-  </div>
 </div>
-
-<br><br><br>
+</div>

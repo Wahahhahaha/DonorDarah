@@ -1,7 +1,12 @@
+<!-- DEPENDENCY -->
+<script src="{{ asset('assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
 
+<!-- MAZER CORE -->
+<script src="{{ asset('assets/compiled/js/app.js') }}"></script>
 
-<footer class="footer">
-  <p>&copy; <?= date('Y') ?> Chick Chi. All rights reserved.</p>
-</footer>
+<!-- OPTIONAL -->
+<script src="{{ asset('assets/extensions/apexcharts/apexcharts.min.js') }}"></script>
+<script src="{{ asset('assets/static/js/pages/dashboard.js') }}"></script>
+
 </body>
 </html>

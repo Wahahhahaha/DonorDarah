@@ -1,50 +1,75 @@
-<title>Register</title>
+<div id="auth">
+        
+<div class="row h-100">
+    <div class="col-lg-5 col-12">
+        <div id="auth-left">
+            <div class="auth-logo">
+                <a href="index.html"><img src="./assets/compiled/svg/logo.svg" alt="Logo"></a>
+            </div>
+            <h1 class="auth-title">Sign Up</h1>
+            <p class="auth-subtitle mb-5">Input your data to register to our website.</p>
 
-<div class="auth-wrapper">
-  <div class="register-card-container">
-    <div class="register-card">
-      
-      <div class="text-center mb-4">
-        <div class="mb-2">
-          <span class="fs-2"><img src="logo.png" height="75" alt="Chick Chi"></span>
-        </div>
-        <h4 class="fw-bold">Register</h4>
-      </div>
+            <form action="/registerdata" method="post">
+                @csrf
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input type="text" class="form-control form-control-xl" placeholder="Name" name="n">
+                    <div class="form-control-icon">
+                        <i class="bi bi-postcard"></i>
+                    </div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input type="text" class="form-control form-control-xl" placeholder="Username" name="u">
+                    <div class="form-control-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input type="email" class="form-control form-control-xl" placeholder="Email" name="e">
+                    <div class="form-control-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input type="password" class="form-control form-control-xl" placeholder="Password" name="p">
+                    <div class="form-control-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input type="number" class="form-control form-control-xl" placeholder="Phone number" name="t">
+                    <div class="form-control-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input type="date" class="form-control form-control-xl" placeholder="Date of Birth" name="d">
+                    <div class="form-control-icon">
+                        <i class="bi bi-calendar-minus"></i>
+                    </div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                <select name="gender" id="gender" class="form-control">
+                                    <option value="Gender" class="form-control">Gender</option>
+                                    <option value="male">Male</option>
+                                    <div class="form-control-icon">
+                                    <i class="bi bi-gender-male"></i>
+                                </div>
+                                    <option value="female">Female</option>
+                                    <div class="form-control-icon">
+                                    <i class="bi bi-gender-female"></i>
+                                </div>
+                                </select>
+                            </div>
 
-      <form action="/registerdata" method="post" class="was-validated">
-        @csrf
-
-        <div class="mb-3">
-          <input type="text" class="form-control form-control-lg" name="u" placeholder="Username" required>
-        </div>
-
-        <div class="mb-3">
-          <input type="email" class="form-control form-control-lg" name="e" placeholder="Email" required>
-        </div>
-
-        <div class="mb-3">
-          <input type="password" class="form-control form-control-lg" name="p" placeholder="Password" required>
-        </div>
-
-        <div class="mb-4">
-          <input type="text" class="form-control form-control-lg" name="t" placeholder="Phone number" required>
-        </div>
-
-        <div class="d-grid">
-          <button type="submit" class="btn btn-dark btn-lg fw-medium rounded-2 py-2">
-            Register
-          </button>
-        </div>
-      </form>
-
-      <div class="text-center mt-4 pt-3 border-top">
-        <p class="mb-0">
-          Have an account? 
-          <a href="/login" class="fw-medium">
-            Login
-          </a>
-        </p>
-      </div>
+                <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Sign Up</button>
+            </form>
+            
     </div>
-  </div>
+    <div class="col-lg-7 d-none d-lg-block">
+        <div id="auth-right">
+
+        </div>
+    </div>
 </div>
+
+    </div>

@@ -27,19 +27,17 @@ class Table extends Model
         return DB::table($table)->insertGetId($data);
     }
 
-function login($table1, $table2, $table3, $where, $on, $on2)
+function login($table1, $table2, $where, $on)
 {
     return DB::table($table1)
         ->leftJoin($table2, $on[0], $on[1], $on[2])
-        ->leftJoin($table3, $on2[0], $on2[1], $on2[2])
         ->select(
             "$table1.userid as userid",
             "$table1.username",
             "$table1.password",
             "$table1.levelid",
-            "$table2.buyerid",
-            "$table3.employerid",
-            "$table3.roleid"
+            "$table2.employerid",
+            "$table2.roleid"
         )
         ->where($where)
         ->first();
