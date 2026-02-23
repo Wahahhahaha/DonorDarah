@@ -27,21 +27,24 @@ class Table extends Model
         return DB::table($table)->insertGetId($data);
     }
 
-function login($table1, $table2, $where, $on)
-{
-    return DB::table($table1)
+    function login($table1, $table2, $table3, $where, $on, $on1){
+        return DB::table($table1)
         ->leftJoin($table2, $on[0], $on[1], $on[2])
+        ->leftJoin($table3, $on1[0], $on1[1], $on1[2])
         ->select(
-            "$table1.userid as userid",
-            "$table1.username",
-            "$table1.password",
-            "$table1.levelid",
-            "$table2.employerid",
-            "$table2.roleid"
+        "$table1.userid as userid",
+        "$table1.username",
+        "$table1.password",
+        "$table1.levelid",
+        "$table1.verified_at",
+        DB::raw("COALESCE($table2.name, $table3.name) as name"),
+        "$table2.employerid",
+        "$table2.roleid",
+        "$table3.humanid"
         )
         ->where($where)
         ->first();
-}
+    }
 
     function remove($table,$where){
         return DB::table($table)->where($where)->delete();

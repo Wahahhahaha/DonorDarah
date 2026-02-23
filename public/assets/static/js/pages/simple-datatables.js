@@ -44,6 +44,7 @@ const refreshPagination = () => {
 dataTable.on("datatable.init", () => {
   adaptPageDropdown()
   refreshPagination()
+  dataTable.columns.sort(0, "desc")
 })
 dataTable.on("datatable.update", refreshPagination)
 dataTable.on("datatable.sort", refreshPagination)

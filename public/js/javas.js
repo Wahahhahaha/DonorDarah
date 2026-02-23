@@ -8,3 +8,17 @@
             link.closest('.submenu')?.classList.add('active');
         }
     });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const levelSelect = document.getElementById("levelSelect");
+    const roleSelect = document.getElementById("roleSelect");
+
+    levelSelect.addEventListener("change", function () {
+        if (this.value == "2") {
+            roleSelect.disabled = true;
+            roleSelect.selectedIndex = 0;
+        } else {
+            roleSelect.disabled = false;
+        }
+    });
+});

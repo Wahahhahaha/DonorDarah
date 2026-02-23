@@ -130,29 +130,32 @@ let optionsIndonesia = {
   colors: ["#dc3545"],
 }
 
-var chartProfileVisit = new ApexCharts(
-  document.querySelector("#chart-profile-visit"),
-  optionsProfileVisit
-)
-var chartVisitorsProfile = new ApexCharts(
-  document.getElementById("chart-visitors-profile"),
-  optionsVisitorsProfile
-)
-var chartEurope = new ApexCharts(
-  document.querySelector("#chart-europe"),
-  optionsEurope
-)
-var chartAmerica = new ApexCharts(
-  document.querySelector("#chart-america"),
-  optionsAmerica
-)
-var chartIndonesia = new ApexCharts(
-  document.querySelector("#chart-indonesia"),
-  optionsIndonesia
-)
+var elProfileVisit = document.querySelector("#chart-profile-visit")
+if (elProfileVisit) {
+  var chartProfileVisit = new ApexCharts(elProfileVisit, optionsProfileVisit)
+  chartProfileVisit.render()
+}
 
-chartIndonesia.render()
-chartAmerica.render()
-chartEurope.render()
-chartProfileVisit.render()
-chartVisitorsProfile.render()
+var elVisitorsProfile = document.getElementById("chart-visitors-profile")
+if (elVisitorsProfile) {
+  var chartVisitorsProfile = new ApexCharts(elVisitorsProfile, optionsVisitorsProfile)
+  chartVisitorsProfile.render()
+}
+
+var elEurope = document.querySelector("#chart-europe")
+if (elEurope) {
+  var chartEurope = new ApexCharts(elEurope, optionsEurope)
+  chartEurope.render()
+}
+
+var elAmerica = document.querySelector("#chart-america")
+if (elAmerica) {
+  var chartAmerica = new ApexCharts(elAmerica, optionsAmerica)
+  chartAmerica.render()
+}
+
+var elIndonesia = document.querySelector("#chart-indonesia")
+if (elIndonesia) {
+  var chartIndonesia = new ApexCharts(elIndonesia, optionsIndonesia)
+  chartIndonesia.render()
+}

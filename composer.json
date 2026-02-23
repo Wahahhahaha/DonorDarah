@@ -10,7 +10,8 @@
         "elibyy/tcpdf-laravel": "^11.5",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
-        "maatwebsite/excel": "4.x-dev"
+        "maatwebsite/excel": "4.x-dev",
+        "simplesoftwareio/simple-qrcode": "^4.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
